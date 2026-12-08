@@ -1,0 +1,20 @@
+# Dépendances et build
+node_modules/
+dist/
+coverage/
+
+# Base de données et variables d'environnement
+*.sqlite
+.env
+
+# Fichiers système / éditeur
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Sujet de l'exercice
+exercice/
+
+# Build incrémental TypeScript
+*.tsbuildinfo
