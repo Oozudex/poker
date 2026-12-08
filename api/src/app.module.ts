@@ -1,6 +1,10 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { AuthenticationModule } from '@nestjs/authentication';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import './auth/auth-types';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -11,6 +15,21 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       autoLoadEntities: true,
       synchronize: true,
     }),
+    AuthenticationModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        accessToken: {
+          key: config.getOrThrow<string>('JWT_SECRET'),
+          issuer: 'poker-api',
+          audience: 'poker-front',
+          ttl: '2h',
+        },
+        // Pas de refresh token : le front se reconnecte quand le jeton expire.
+        refreshToken: false,
+      }),
+    }),
+    UsersModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
